@@ -3,7 +3,7 @@
 Welcome to my personal developer portfolio!
 This website showcases my **skills, projects, experience, and journey as a Full Stack Developer**.
 
-🔗 **Live Portfolio:** Add your deployed portfolio link here
+🔗 **Live Portfolio:** https://my-portfolio-production-4cc2.up.railway.app/pawan
 
 ---
 
