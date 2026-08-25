@@ -1,0 +1,12 @@
+com\portfolio\service\ProjectService.class
+com\portfolio\model\Experience.class
+com\portfolio\model\GitHubRepo.class
+com\portfolio\PortfolioApplication.class
+com\portfolio\model\ContactMessage.class
+com\portfolio\controller\PortfolioController.class
+com\portfolio\model\SkillCategory.class
+com\portfolio\model\ProfileInfo.class
+com\portfolio\model\SkillCategory$Skill.class
+com\portfolio\service\ProfileService.class
+com\portfolio\service\ContactService.class
+com\portfolio\model\Project.class

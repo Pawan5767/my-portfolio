@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pawan Kumar | Java Full-Stack Developer &amp; Software Developer</title>
+    <meta name="description" content="Professional portfolio of Pawan Kumar - Aspiring Java Full-Stack Developer &amp; Software Developer specializing in Java, Spring Boot, REST APIs, MySQL, and Practical Web Applications.">
+    <meta name="keywords" content="Pawan Kumar, Java Full-Stack Developer, Spring Boot, Software Developer, REST APIs, MySQL, HTML5, CSS3, JavaScript, AI Interview System, Portfolio">
+    <meta name="author" content="Pawan Kumar">
+
+    <!-- Open Graph / Social Media Meta -->
+    <meta property="og:title" content="Pawan Kumar | Java Full-Stack Developer &amp; Software Developer">
+    <meta property="og:description" content="Explore Java Full-Stack development, AI-Based Interview System, Spring Boot applications, GitHub repositories, and LinkedIn profile.">
+    <meta property="og:type" content="website">
+
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS Stylesheets -->
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/animations.css}" href="/css/animations.css">
+</head>
+<body>
+
+    <!-- Dynamic Particle Canvas Background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Glowing Background Ambient Orbs -->
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+
+    <!-- =========================================================================
+         NAVIGATION BAR
+         ========================================================================= -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="brand-logo" id="brandLogo">
+                <div class="logo-badge">PK</div>
+                <div class="logo-text">Pawan<span>Kumar</span></div>
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#about" class="nav-link" id="navLinkAbout">About</a></li>
+                <li><a href="#education" class="nav-link" id="navLinkEducation">Education</a></li>
+                <li><a href="#skills" class="nav-link" id="navLinkSkills">Skills</a></li>
+                <li><a href="#projects" class="nav-link" id="navLinkProjects">Projects</a></li>
+                <li><a href="#github" class="nav-link" id="navLinkGithub">GitHub</a></li>
+                <li><a href="#experience" class="nav-link" id="navLinkExperience">Experience</a></li>
+                <li><a href="#contact" class="nav-link" id="navLinkContact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+                <a href="#contact" class="btn btn-primary btn-sm" id="navCtaBtn">
+                    <i class="fa-solid fa-paper-plane"></i> Contact Me
+                </a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Mobile Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================================================================
+         HERO SECTION
+         ========================================================================= -->
+    <section class="hero-section" id="home">
+        <div class="container hero-content">
+            <div class="hero-text-block">
+                <div class="hero-badge-wrapper">
+                    <div class="hero-status-pill">
+                        <span class="status-dot"></span>
+                        <span th:text="${profile.availability}">Available for Software Developer Roles</span>
+                    </div>
+                </div>
+
+                <h1 class="hero-title">
+                    Hi, I'm <span class="gradient-text" th:text="${profile.name}">Pawan Kumar</span>
+                </h1>
+
+                <div class="hero-subtitle-box">
+                    <span>I am an aspiring </span>
+                    <span class="typewriter-text" id="typewriterText">Java Full-Stack Developer</span>
+                </div>
+
+                <p class="hero-bio" th:text="${profile.headline}">
+                    Aspiring Java Full-Stack Developer specializing in Spring Boot, REST APIs, Database Management, and Practical Web Applications.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#projects" class="btn btn-primary" id="heroExploreProjectsBtn">
+                        <i class="fa-solid fa-laptop-code"></i> View Projects
+                    </a>
+                    <a th:href="${profile.resumeUrl}" href="https://drive.google.com/file/d/1lcZLe0_8gqROrPq0-M18_m9KW8E4WSOF/view?usp=sharing" class="btn btn-outline" id="heroResumeBtn" target="_blank">
+                        <i class="fa-solid fa-file-arrow-down"></i> View Resume
+                    </a>
+                    <a th:href="${profile.linkedinUrl}" href="https://www.linkedin.com/in/pawan-kumar-03a18028a" target="_blank" class="btn btn-linkedin" id="heroLinkedinBtn">
+                        <i class="fa-brands fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+
+                <div class="hero-socials">
+                    <span class="social-label">Connect:</span>
+                    <div class="social-links-list">
+                        <a th:href="${profile.githubUrl}" href="https://github.com/Pawan5767" target="_blank" class="social-icon-btn" title="GitHub" id="socialGithub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a th:href="${profile.linkedinUrl}" href="https://www.linkedin.com/in/pawan-kumar-03a18028a" target="_blank" class="social-icon-btn" title="LinkedIn" id="socialLinkedin">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a th:href="'mailto:' + ${profile.email}" href="mailto:pawankuamr.cse23@gmail.com" class="social-icon-btn" title="Email" id="socialEmail">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Interactive Code Visual Window -->
+            <div class="hero-visual-card">
+                <div class="code-window">
+                    <div class="window-header">
+                        <div class="window-dots">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <div class="window-title">
+                            <i class="fa-solid fa-leaf"></i> PortfolioController.java
+                        </div>
+                        <div style="font-size: 0.75rem; color: #64748b; font-family: var(--font-mono);">Java 21</div>
+                    </div>
+                    <pre class="code-body"><code><span class="code-cm">// Spring Boot Controller</span>
+<span class="code-kw">@Controller</span>
+<span class="code-kw">public class</span> <span class="code-cls">PortfolioController</span> {
+
+    <span class="code-kw">@GetMapping</span>(<span class="code-str">"/"</span>)
+    <span class="code-kw">public</span> <span class="code-cls">String</span> <span class="code-fn">index</span>(<span class="code-cls">Model</span> model) {
+        model.<span class="code-fn">addAttribute</span>(<span class="code-str">"developer"</span>, <span class="code-str">"Pawan Kumar"</span>);
+        model.<span class="code-fn">addAttribute</span>(<span class="code-str">"role"</span>, <span class="code-str">"Java Full-Stack Developer"</span>);
+        model.<span class="code-fn">addAttribute</span>(<span class="code-str">"project"</span>, <span class="code-str">"AI-Based Interview System"</span>);
+        <span class="code-kw">return</span> <span class="code-str">"index"</span>;
+    }
+}</code></pre>
+                </div>
+
+                <div class="floating-tech-badge floating-badge-1">
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>Spring Boot</span>
+                </div>
+
+                <div class="floating-tech-badge floating-badge-2">
+                    <i class="fa-brands fa-java" style="color: #f59e0b;"></i>
+                    <span>Java Full-Stack</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         METRICS & STATS BANNER
+         ========================================================================= -->
+    <section class="stats-banner-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="glass-card stat-card reveal-on-scroll">
+                    <div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="stat-number" style="font-size: 1.8rem;">B.Tech</div>
+                    <div class="stat-label">Computer Science &amp; Engineering</div>
+                </div>
+                <div class="glass-card stat-card reveal-on-scroll">
+                    <div class="stat-icon"><i class="fa-solid fa-robot"></i></div>
+                    <div class="stat-number" style="font-size: 1.8rem;">AI Project</div>
+                    <div class="stat-label">AI-Based Interview System</div>
+                </div>
+                <div class="glass-card stat-card reveal-on-scroll">
+                    <div class="stat-icon"><i class="fa-brands fa-java"></i></div>
+                    <div class="stat-number" style="font-size: 1.8rem;">Java &amp; Spring</div>
+                    <div class="stat-label">Core Technical Stack</div>
+                </div>
+                <div class="glass-card stat-card reveal-on-scroll">
+                    <div class="stat-icon"><i class="fa-brands fa-github"></i></div>
+                    <div class="stat-number" style="font-size: 1.8rem;">GitHub</div>
+                    <div class="stat-label">Open Source Repositories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         ABOUT SECTION
+         ========================================================================= -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <div class="section-badge"><i class="fa-solid fa-user-astronaut"></i> Background</div>
+                <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+                <p class="section-subtitle">Passionate Computer Science student focused on developing strong skills in Java Full-Stack Development and Software Engineering.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="glass-card about-card reveal-on-scroll">
+                    <div class="about-header">
+                        <div class="profile-avatar-box">
+                            <div class="profile-avatar-inner">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                        </div>
+                        <div class="about-name-box">
+                            <h3 th:text="${profile.name}">Pawan Kumar</h3>
+                            <p th:text="${profile.title}">Java Full-Stack Developer | Software Developer</p>
+                        </div>
+                    </div>
+
+                    <p style="color: var(--text-secondary); line-height: 1.7;" th:text="${profile.bio}">
+                        I am a Computer Science student and aspiring Java Full-Stack Developer with a strong interest in software development and building practical web applications. I enjoy solving programming problems, developing user-friendly applications, and learning modern technologies.
+                    </p>
+
+                    <ul class="about-details-list">
+                        <li class="about-details-item">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span><strong>College:</strong> Krishna Institute of Technology</span>
+                        </li>
+                        <li class="about-details-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span><strong>Email:</strong> <span th:text="${profile.email}">pawankuamr.cse23@gmail.com</span></span>
+                        </li>
+                        <li class="about-details-item">
+                            <i class="fa-solid fa-circle-check" style="color: var(--accent);"></i>
+                            <span><strong>Status:</strong> <span th:text="${profile.availability}">Available for opportunities</span></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="reveal-on-scroll">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 16px;">Career <span class="gradient-text">Objective</span></h3>
+                    <div style="padding: 20px; background: rgba(99, 102, 241, 0.08); border-left: 3px solid var(--primary); border-radius: var(--radius-sm); margin-bottom: 24px;">
+                        <p style="color: var(--text-primary); line-height: 1.8; font-size: 0.98rem;">
+                            "To start my career as a <strong>Software Developer / Java Full-Stack Developer</strong>, where I can apply my technical knowledge to real-world projects, contribute to a professional development team, learn new technologies, and continuously improve my software engineering skills."
+                        </p>
+                    </div>
+
+                    <h4 style="font-size: 1.2rem; margin-bottom: 14px;">Target Career Interests</h4>
+                    <div class="competencies-tags" style="margin-bottom: 24px;">
+                        <span class="comp-tag"><i class="fa-solid fa-check" style="color: var(--accent); margin-right: 6px;"></i> Java Development</span>
+                        <span class="comp-tag"><i class="fa-solid fa-check" style="color: var(--accent); margin-right: 6px;"></i> Full-Stack Development</span>
+                        <span class="comp-tag"><i class="fa-solid fa-check" style="color: var(--accent); margin-right: 6px;"></i> Software Development</span>
+                        <span class="comp-tag"><i class="fa-solid fa-check" style="color: var(--accent); margin-right: 6px;"></i> Backend Development</span>
+                        <span class="comp-tag"><i class="fa-solid fa-check" style="color: var(--accent); margin-right: 6px;"></i> Spring Boot Development</span>
+                        <span class="comp-tag"><i class="fa-solid fa-check" style="color: var(--accent); margin-right: 6px;"></i> Web Application Development</span>
+                    </div>
+
+                    <div class="competencies-box">
+                        <h4 class="competencies-title">Practical Experience In</h4>
+                        <div class="competencies-tags">
+                            <span class="comp-tag" th:each="comp : ${profile.coreCompetencies}" th:text="${comp}">Frontend Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         EDUCATION SECTION
+         ========================================================================= -->
+    <section class="section" id="education" style="background: rgba(13, 17, 26, 0.3);">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <div class="section-badge"><i class="fa-solid fa-building-columns"></i> Academic Foundation</div>
+                <h2 class="section-title">Education <span class="gradient-text">&amp; Degree</span></h2>
+                <p class="section-subtitle">Academic background in Computer Science &amp; Engineering.</p>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="glass-card reveal-on-scroll" style="padding: 36px; display: flex; align-items: center; gap: 24px; border-left: 4px solid var(--primary);">
+                    <div style="width: 70px; height: 70px; border-radius: var(--radius-md); background: rgba(99, 102, 241, 0.15); display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--primary); flex-shrink: 0;">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 6px;">Bachelor of Technology — Computer Science &amp; Engineering</h3>
+                        <div style="font-size: 1.1rem; color: var(--secondary); font-weight: 600; margin-bottom: 8px;">Krishna Institute of Technology</div>
+                        <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6;">
+                            Strong foundation in Data Structures &amp; Algorithms, Object-Oriented Programming (Java/C++), Database Management Systems (SQL), Operating Systems, Computer Networks, Software Engineering, and Web Technologies.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SKILLS & TECHNOLOGIES SECTION (Clean Badges & Logos, No Percentage/Bars)
+         ========================================================================= -->
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <div class="section-badge"><i class="fa-solid fa-layer-group"></i> Technical Arsenal</div>
+                <h2 class="section-title">Skills &amp; <span class="gradient-text">Technologies</span></h2>
+                <p class="section-subtitle">Categorized technical skills with icons and core proficiencies.</p>
+            </div>
+
+            <div class="skills-categories-grid">
+                <div class="glass-card skill-category-card reveal-on-scroll" th:each="category : ${skillCategories}">
+                    <div class="category-title-bar">
+                        <div class="category-icon"><i th:class="${category.icon}"></i></div>
+                        <h3 class="category-title" th:text="${category.name}">Backend Development</h3>
+                    </div>
+                    <p class="category-desc" th:text="${category.description}">Server-side architecture and frameworks</p>
+
+                    <!-- Simple Clean Skill Badges: Name and Logo Only -->
+                    <div class="skills-badges-grid">
+                        <div class="skill-badge-card" th:each="skill : ${category.skills}">
+                            <i th:class="${skill.icon}"></i>
+                            <span th:text="${skill.name}">Java</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         FEATURED PROJECTS SECTION (Only AI-Based Interview System)
+         ========================================================================= -->
+    <section class="section" id="projects" style="background: rgba(13, 17, 26, 0.4);">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <div class="section-badge"><i class="fa-solid fa-code-branch"></i> Portfolio Project</div>
+                <h2 class="section-title">Featured <span class="gradient-text">Project</span></h2>
+                <p class="section-subtitle">Full-Stack AI web application built with Java, Spring Boot, MySQL, and local AI integration.</p>
+            </div>
+
+            <!-- Single Featured Project Container -->
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div class="glass-card project-card reveal-on-scroll" th:each="p : ${projects}" th:attr="data-category=${p.category}">
+                    <div class="project-banner" th:style="'background: ' + ${p.gradient}">
+                        <i th:class="'fa-solid ' + ${p.iconClass} + ' project-icon-large'"></i>
+                        <span class="project-category-badge" th:text="${p.category}">AI &amp; Full Stack</span>
+                        <span class="project-featured-badge"><i class="fa-solid fa-star"></i> Featured Project</span>
+                    </div>
+
+                    <div class="project-body">
+                        <h3 class="project-title" style="font-size: 1.6rem;" th:text="${p.title}">AI-Based Interview System</h3>
+                        <p class="project-desc" style="-webkit-line-clamp: 5; font-size: 0.98rem; line-height: 1.7;" th:text="${p.description}">
+                            An AI-powered web application designed to help students and job seekers practice technical and HR interviews with voice evaluation and resume analysis.
+                        </p>
+
+                        <div class="project-metrics-pill" style="font-size: 0.88rem; padding: 10px 16px;">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span th:text="${p.metrics}">Voice-Based AI | Resume-Driven | Instant Scoring &amp; Feedback</span>
+                        </div>
+
+                        <h4 style="font-size: 1rem; margin-bottom: 10px; color: var(--text-primary);">Technologies Used</h4>
+                        <div class="project-tech-tags">
+                            <span class="tech-tag" th:each="tech : ${p.techStack}" th:text="${tech}">Java</span>
+                        </div>
+
+                        <div class="project-footer">
+                            <div class="project-links">
+                                <a th:if="${p.githubUrl}" th:href="${p.githubUrl}" target="_blank" class="project-action-link github-link" title="GitHub Repository">
+                                    <i class="fa-brands fa-github"></i> View on GitHub
+                                </a>
+                            </div>
+                            <button class="project-detail-btn" th:attr="data-id=${p.id}">
+                                Complete Project Details <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         GITHUB SHOWCASE HUB (Only AI-Based Interview System)
+         ========================================================================= -->
+    <section class="section" id="github">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <div class="section-badge"><i class="fa-brands fa-github"></i> Open Source &amp; Code</div>
+                <h2 class="section-title">GitHub <span class="gradient-text">Repositories &amp; Code</span></h2>
+                <p class="section-subtitle">My GitHub profile contains programming practice, development projects, source code, and technology experiments.</p>
+            </div>
+
+            <!-- GitHub Profile Summary Card -->
+            <div class="glass-card github-overview-card reveal-on-scroll">
+                <div class="github-profile-details">
+                    <div class="github-avatar">
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                    <div class="github-user-meta">
+                        <h3 th:text="${profile.name}">Pawan Kumar</h3>
+                        <div class="github-handle" th:text="'@' + ${profile.githubUsername}">@Pawan5767</div>
+                        <p>Java Full-Stack Developer | Software Developer | Building practical web applications and AI-driven platforms.</p>
+                        <div style="margin-top: 16px;">
+                            <a th:href="${profile.githubUrl}" href="https://github.com/Pawan5767" target="_blank" class="btn btn-outline btn-sm" id="githubProfileBtn">
+                                <i class="fa-brands fa-github"></i> Visit GitHub Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="github-quick-stats">
+                    <div class="gh-stat-box">
+                        <div class="gh-stat-val">Java</div>
+                        <div class="gh-stat-label">Core Language</div>
+                    </div>
+                    <div class="gh-stat-box">
+                        <div class="gh-stat-val">Spring Boot</div>
+                        <div class="gh-stat-label">Framework</div>
+                    </div>
+                    <div class="gh-stat-box">
+                        <div class="gh-stat-val">MySQL</div>
+                        <div class="gh-stat-label">Database</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Repositories Grid (Only AI-Based Interview System) -->
+            <h3 style="font-size: 1.4rem; margin-bottom: 24px;" class="reveal-on-scroll">Featured Repository</h3>
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div class="glass-card repo-card reveal-on-scroll" th:each="repo : ${profile.pinnedRepos}">
+                    <div>
+                        <div class="repo-header">
+                            <a th:href="${repo.htmlUrl}" target="_blank" class="repo-title">
+                                <i class="fa-regular fa-folder" style="color: var(--secondary);"></i>
+                                <span th:text="${repo.name}">AI-Based-Interview-System</span>
+                            </a>
+                            <span class="repo-badge">Public Repository</span>
+                        </div>
+                        <p class="repo-desc" style="font-size: 0.95rem; line-height: 1.6;" th:text="${repo.description}">
+                            AI-Based Interview System is an AI-powered web application to help students and job seekers practice technical and HR interviews with voice evaluation and resume analysis.
+                        </p>
+                        <div class="project-tech-tags" style="margin-bottom: 18px;">
+                            <span class="tech-tag" th:each="topic : ${repo.topics}" th:text="${topic}">spring-boot</span>
+                        </div>
+                    </div>
+
+                    <div class="repo-footer">
+                        <div class="repo-lang">
+                            <span class="lang-circle" th:style="'background-color: ' + ${repo.languageColor}"></span>
+                            <span th:text="${repo.language}">Java</span>
+                        </div>
+                        <div class="repo-metrics">
+                            <a th:href="${repo.htmlUrl}" target="_blank" class="btn btn-outline btn-sm">
+                                <i class="fa-brands fa-github"></i> View Repository
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         PROJECT EXPERIENCE & LINKEDIN SECTION (Only AI-Based Interview System)
+         ========================================================================= -->
+    <section class="section" id="experience" style="background: rgba(13, 17, 26, 0.4);">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <div class="section-badge"><i class="fa-brands fa-linkedin"></i> Professional Track Record</div>
+                <h2 class="section-title">Project Experience &amp; <span class="gradient-text">LinkedIn</span></h2>
+                <p class="section-subtitle">Hands-on practical development experience building full-stack web and AI applications.</p>
+            </div>
+
+            <!-- LinkedIn Callout Banner Card -->
+            <div class="glass-card linkedin-banner-card reveal-on-scroll">
+                <div class="linkedin-profile-preview">
+                    <div class="linkedin-icon-box">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </div>
+                    <div class="linkedin-info">
+                        <h3>Connect with Pawan Kumar on LinkedIn</h3>
+                        <p>Java Full-Stack Developer | Software Engineering &amp; Spring Boot Web Applications.</p>
+                    </div>
+                </div>
+                <a th:href="${profile.linkedinUrl}" href="https://www.linkedin.com/in/pawan-kumar-03a18028a" target="_blank" class="btn btn-linkedin" id="linkedInBannerBtn">
+                    <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
+                </a>
+            </div>
+
+            <!-- Experience Timeline (Only AI-Based Interview System) -->
+            <div class="timeline-container" style="max-width: 900px; margin: 0 auto;">
+                <div class="timeline-item reveal-on-scroll" th:each="exp : ${experiences}">
+                    <div class="timeline-node"></div>
+                    <div class="glass-card timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <h3 class="timeline-role" th:text="${exp.role}">Full-Stack Developer / Project Developer</h3>
+                                <div class="timeline-company">
+                                    <span th:text="${exp.company}">AI-Based Interview System Project</span>
+                                </div>
+                            </div>
+                            <span class="timeline-period-badge">Project Experience</span>
+                        </div>
+
+                        <p class="timeline-summary" th:text="${exp.summary}">Full-Stack development and end-to-end implementation of the AI-Based Interview System web application.</p>
+
+                        <h4 style="font-size: 1rem; margin-bottom: 12px; color: var(--text-primary);">Responsibilities &amp; Key Deliverables:</h4>
+                        <ul class="timeline-achievements">
+                            <li th:each="ach : ${exp.achievements}" th:text="${ach}">Designed the application interface and developed responsive frontend pages...</li>
+                        </ul>
+
+                        <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: var(--text-primary);">Technologies Used:</h4>
+                        <div class="timeline-tech-stack">
+                            <span class="tech-tag" th:each="tech : ${exp.techStack}" th:text="${tech}">Java</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         INTERACTIVE CONTACT SECTION
+         ========================================================================= -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <div class="section-badge"><i class="fa-solid fa-paper-plane"></i> Get in Touch</div>
+                <h2 class="section-title">Let's Connect &amp; <span class="gradient-text">Collaborate</span></h2>
+                <p class="section-subtitle">Looking for Java Full-Stack and Software Developer opportunities. Feel free to contact me directly.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Direct Methods -->
+                <div class="glass-card contact-info-card reveal-on-scroll">
+                    <div class="contact-info-header">
+                        <h3>Contact Information</h3>
+                        <p>Feel free to reach out directly via email, LinkedIn, or GitHub. I am actively looking for developer opportunities.</p>
+                    </div>
+
+                    <div class="contact-methods">
+                        <div class="contact-method-item copy-trigger" data-copy="pawankuamr.cse23@gmail.com" style="cursor: pointer;" title="Click to copy email">
+                            <div class="method-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div class="method-details">
+                                <div class="method-title">Direct Email (Click to Copy)</div>
+                                <div class="method-val" th:text="${profile.email}">pawankuamr.cse23@gmail.com</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-method-item">
+                            <div class="method-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="method-details">
+                                <div class="method-title">Education &amp; College</div>
+                                <div class="method-val">Krishna Institute of Technology (B.Tech CSE)</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-method-item">
+                            <div class="method-icon"><i class="fa-brands fa-linkedin" style="color: #0a66c2;"></i></div>
+                            <div class="method-details">
+                                <div class="method-title">LinkedIn Profile</div>
+                                <div class="method-val">
+                                    <a th:href="${profile.linkedinUrl}" href="https://www.linkedin.com/in/pawan-kumar-03a18028a" target="_blank" style="color: var(--secondary);">pawan-kumar-03a18028a</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-method-item">
+                            <div class="method-icon"><i class="fa-brands fa-github"></i></div>
+                            <div class="method-details">
+                                <div class="method-title">GitHub Profile</div>
+                                <div class="method-val">
+                                    <a th:href="${profile.githubUrl}" href="https://github.com/Pawan5767" target="_blank" style="color: var(--secondary);">github.com/Pawan5767</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <a th:href="${profile.resumeUrl}" href="https://drive.google.com/file/d/1lcZLe0_8gqROrPq0-M18_m9KW8E4WSOF/view?usp=sharing" target="_blank" class="btn btn-outline" style="width: 100%;" id="contactDownloadCv">
+                            <i class="fa-solid fa-file-arrow-down"></i> View Full Resume (Google Drive)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Interactive Form (Spring Boot REST API) -->
+                <div class="glass-card contact-form-card reveal-on-scroll">
+                    <form id="portfolioContactForm" class="contact-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName" class="form-label">Your Name *</label>
+                                <input type="text" id="contactName" class="form-control" placeholder="e.g. Recruiter / Team Lead" required>
+                                <span class="form-error-msg">Please enter your name</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail" class="form-label">Your Email *</label>
+                                <input type="email" id="contactEmail" class="form-control" placeholder="e.g. hr@company.com" required>
+                                <span class="form-error-msg">Please enter a valid email</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactSubject" class="form-label">Subject *</label>
+                            <input type="text" id="contactSubject" class="form-control" placeholder="e.g. Job Opportunity / Interview Invitation" required>
+                            <span class="form-error-msg">Please enter a subject</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage" class="form-label">Message *</label>
+                            <textarea id="contactMessage" class="form-control" rows="5" placeholder="Share opportunity details, role requirements, or inquiries..." required></textarea>
+                            <span class="form-error-msg">Message must be at least 10 characters</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="contactSubmitBtn" style="width: 100%;">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message to Pawan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         FOOTER
+         ========================================================================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <div class="logo-badge">PK</div>
+                        <div class="logo-text">Pawan<span>Kumar</span></div>
+                    </div>
+                    <p>Java Full-Stack Developer | Building practical, user-friendly web applications with Java, Spring Boot, MySQL, and modern frontend technologies.</p>
+                </div>
+
+                <ul class="footer-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#github">GitHub</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-bottom">
+                <div>
+                    &copy; 2026 Pawan Kumar. Built with Java Spring Boot, HTML5, CSS3 &amp; JavaScript.
+                </div>
+                <a href="#home" class="back-to-top">
+                    Back to Top <i class="fa-solid fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         PROJECT DETAILS MODAL DIALOG
+         ========================================================================= -->
+    <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true">
+        <div class="modal-window">
+            <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-content-body" id="modalProjectDetails">
+                <!-- Dynamically populated via projects.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Custom Scripts -->
+    <script th:src="@{/js/particles.js}" src="/js/particles.js"></script>
+    <script th:src="@{/js/projects.js}" src="/js/projects.js"></script>
+    <script th:src="@{/js/main.js}" src="/js/main.js"></script>
+
+</body>
+</html>
